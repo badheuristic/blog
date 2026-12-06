@@ -3,6 +3,7 @@ title: what the pipeline didn't show me
 date: 2026-11-14
 summary: "Ten days of moving the hub location work off the spreadsheet: what got in the way, what I got wrong, and what I'd do differently."
 tags: [data, workflow, lessons]
+draft: true
 ---
 
 My last entry ended with a plan: take the parts of the hub location work that need to last out of the spreadsheet and put them in the main application. Ten days later most of that is done. The validation runs on a schedule on a server instead of on my laptop. It reads its inputs straight from a copy of the production database. Its results and rules are loaded into the application, reviewers answer on a map page instead of in a sheet, and hubs at "ready" will soon move to their checked location on their own once a week. Getting there was harder than I expected, though, and not always because of the code.
