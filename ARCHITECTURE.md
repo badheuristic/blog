@@ -51,7 +51,9 @@ Copied, not linked, so each project builds on its own. If one changes, update th
 
 Blog-only tokens: `--code-bg` and `--code-1`…`--code-4` (code fill and shades, all
 at least 4.5:1 on the fill),
-`--text-title` (post titles, a step under the display size) and `--measure` (62ch).
+`--text-title` (post titles, a step under the display size), `--measure` (62ch, for the
+lists) and `--read` / `--read-wide` (an entry's column, 46rem, and how far demos and
+diagrams spread around it, 56rem).
 
 ## Layout
 
@@ -61,9 +63,13 @@ at least 4.5:1 on the fill),
 - **Backdrop** (fixed, behind the content): the section's word (`blog` or `diary`), bottom left, at display size
   in `--title-faint`, like the main site's section titles. Hidden on screens under 500px
   tall.
-- **Content** keeps to the main site's center-right column (`--col-start` to `--col-end`),
-  with running text held to `--measure`. Below 1024px wide or 500px tall the column goes
-  full width, as on the main site.
+- **Content** on the lists and tag pages keeps to the main site's center-right column
+  (`--col-start` to `--col-end`), held to `--measure`. Below 1024px wide or 500px tall
+  the column goes full width, as on the main site.
+- **Entries** are the exception: a post or diary entry is centered on the page in a wider
+  column (`--read`), because the site's column is too thin and too far right for long
+  reading. The backdrop word stays bottom left and the text may scroll over it.
+  (`reading` on `layouts/Base.astro`)
 
 ## Sections
 
@@ -90,9 +96,9 @@ in fields. Section names, paths and intros live in `src/lib/posts.ts`.
   the text, then links to the older and newer entries in the same section.
   (`layouts/Entry.astro`)
 - **Contents** (`components/Toc.astro`): shown once an entry has 3 or more `##`/`###`
-  headings. On wide screens it's fixed in the empty top left under the logo, and the
-  heading being read gets a small square and slides right; on narrow screens it's a
-  plain list above the text.
+  headings. On wide screens (1408px and up) it's fixed in the margin left of the text,
+  under the logo, and the heading being read gets a small square and slides right; below
+  that it's a plain list above the text.
 - **Tags**: `/tags/` lists every tag, most used first, with counts; `/tags/<tag>/` lists
   the posts and diary entries that carry it (rows say which section). Backdrop `tags`.
   Tags only on drafts get no page in the build.
@@ -146,8 +152,8 @@ caption: Where it's heading.
   so they follow the theme. They're inlined when the page renders
   (`components/Diagrams.astro`), since Astro caches rendered markdown by the post's own
   text and wouldn't notice an edited SVG; in dev an edit reloads the browser.
-- **Wide**: demos and diagrams reach left past the text column (up to 64rem), keeping
-  their right edge on it.
+- **Wide**: demos and diagrams spread past the text column on both sides, up to
+  `--read-wide`.
 - **Narrow layouts**: with less than 40rem of room (phones), a diagram switches to
   `<name>.narrow.svg` when there is one: the same boxes rearranged to read at full size.
   Without one, it keeps a 40rem minimum and scrolls sideways (the scrollbar is hidden, so

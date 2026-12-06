@@ -20,6 +20,8 @@ interface Props {
   article?: boolean
   /** The link preview image (src/pages/og), 1200×630. */
   image?: string
+  /** A page of running text: a wider column, centered (see .reading below). */
+  reading?: boolean
 }
 
 const {
@@ -28,6 +30,7 @@ const {
   backdrop = config.title,
   article = false,
   image = href('/og/posts.png'),
+  reading = false,
 } = Astro.props
 const pageTitle = title ? `${title} · ch{✱}` : `${config.title} · ch{✱}`
 const canonical = new URL(Astro.url.pathname, Astro.site)
@@ -159,7 +162,7 @@ const canonical = new URL(Astro.url.pathname, Astro.site)
     <Particles />
     <Backdrop text={backdrop} />
     <Header />
-    <main class="main" id="main" tabindex="-1">
+    <main class:list={['main', { reading }]} id="main" tabindex="-1">
       <slot />
     </main>
     <Cursor />
@@ -209,6 +212,12 @@ const canonical = new URL(Astro.url.pathname, Astro.site)
     margin-left: var(--col-start);
     width: calc(var(--col-end) - var(--col-start));
     padding-block: calc(var(--gutter) * 2 + 4rem) calc(var(--gutter) + 6rem);
+  }
+
+  /* Entries break from that column: long text reads better centered and wider. */
+  .main.reading {
+    margin-inline: auto;
+    width: min(var(--read), 100vw - var(--gutter) * 2);
   }
 
   @media (max-width: 1023px), (max-height: 500px) {

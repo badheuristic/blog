@@ -21,7 +21,7 @@ import { href } from './url'
 //   caption: Where it's heading
 //   ```
 //
-// Demos and diagrams are wide: they reach left past the text column (prose.css).
+// Demos and diagrams are wide: they spread past the text column on both sides (prose.css).
 
 const DIAGRAMS = fileURLToPath(new URL('../content/diagrams/', import.meta.url))
 

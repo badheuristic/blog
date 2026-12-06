@@ -2,8 +2,7 @@
    rounded corners, no bold. Hierarchy comes from size, spacing and gray. */
 
 .prose {
-  max-width: var(--measure);
-  font-size: 1.0625rem;
+  font-size: 1.125rem;
   line-height: 1.7;
 }
 
@@ -159,13 +158,13 @@
   color: var(--fg-muted);
 }
 
-/* Demos and diagrams reach left past the text column, up to 64rem, keeping their right
-   edge on the column's. On narrow screens the column is already full width. */
+/* Demos and diagrams spread past the text column on both sides, up to --read-wide. On
+   narrow screens the column is already full width. */
 .prose .wide {
-  --wide: min(calc(var(--col-end) - var(--gutter)), 64rem);
+  --wide: min(100vw - var(--gutter) * 2, var(--read-wide));
   width: var(--wide);
   max-width: none;
-  margin-left: min(0px, calc(100% - var(--wide)));
+  margin-left: calc((100% - var(--wide)) / 2);
 }
 
 /* Interactive demos (```demo): a frame that follows the theme and grows to fit. */

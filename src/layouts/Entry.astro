@@ -22,7 +22,7 @@ const { Content, headings } = await render(entry)
 const { title, summary, date, updated, tags, draft } = entry.data
 ---
 
-<Base title={title} description={summary} backdrop={section.backdrop} image={href(`/og/${entry.collection}/${entry.id}.png`)} article>
+<Base title={title} description={summary} backdrop={section.backdrop} image={href(`/og/${entry.collection}/${entry.id}.png`)} article reading>
   <article>
     <header class="head">
       <a href={section.path} class="back"><span aria-hidden="true">←</span> {section.label}</a>
@@ -177,7 +177,6 @@ const { title, summary, date, updated, tags, draft } = entry.data
     display: grid;
     grid-template-columns: 1fr 1fr;
     gap: 2rem;
-    max-width: var(--measure);
     margin-top: 6rem;
   }
 

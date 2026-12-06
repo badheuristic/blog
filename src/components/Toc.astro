@@ -1,7 +1,7 @@
 ---
-// Contents for a long entry. On wide screens it's fixed in the empty top left, under the
-// logo, and the heading being read is marked with a small square. On narrow screens it
-// sits above the text as a plain list.
+// Contents for a long entry. On wide screens it's fixed in the margin left of the text,
+// under the logo, and the heading being read is marked with a small square. Where that
+// margin is too thin (under 1408px) it sits above the text as a plain list.
 import type { MarkdownHeading } from 'astro'
 
 interface Props {
@@ -63,7 +63,8 @@ const headings = Astro.props.headings.filter((h) => (h.depth === 2 || h.depth ==
     top: calc(var(--gutter) * 2 + 4rem);
     left: var(--gutter);
     z-index: var(--z-content);
-    width: calc(var(--col-start) - var(--gutter) * 3);
+    /* The margin left of the widest thing in the text (a demo or diagram). */
+    width: calc((100vw - var(--read-wide)) / 2 - var(--gutter) * 2);
     max-width: 18rem;
     /* Stays clear of the backdrop word at the bottom left. */
     max-height: calc(100svh - var(--gutter) * 3 - 4rem - var(--zone-title-h));
@@ -129,11 +130,11 @@ const headings = Astro.props.headings.filter((h) => (h.depth === 2 || h.depth ==
     translate: 0 0;
   }
 
-  @media (max-width: 1023px), (max-height: 500px) {
+  @media (max-width: 1407px), (max-height: 500px) {
     .toc {
       position: static;
       width: auto;
-      max-width: var(--measure);
+      max-width: none;
       max-height: none;
       margin-bottom: 3rem;
     }

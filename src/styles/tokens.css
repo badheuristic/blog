@@ -58,6 +58,10 @@
   --col-end: 81vw;
   /* Blog: readable measure for running text. */
   --measure: 62ch;
+  /* Blog: an entry's own column, centered on the page instead of in the site's column,
+     and how far demos and diagrams may spread around it. */
+  --read: 46rem;
+  --read-wide: 56rem;
 
   /* Reserved zone for the fixed backdrop title (bottom left). */
   --zone-title-w: 34vw;
