@@ -1,7 +1,7 @@
 ---
 title: spreadsheets as a backend, on purpose
 date: 2026-11-04
-summary: Why a validation workflow for hub locations ran on a spreadsheet for a while, and what moves into the main application next.
+summary: Why I ran a validation workflow on a spreadsheet, and what comes next.
 tags: [data, workflow]
 ---
 
