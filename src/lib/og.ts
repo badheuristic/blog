@@ -22,11 +22,11 @@ const PAD = 72
 // Satori reads woff but not woff2, so the fonts come from @fontsource rather than the
 // site's subsets. Read relative to the project, as the build runs from a copy elsewhere.
 const fontsource = (file: string) =>
-  readFileSync(join(process.cwd(), 'node_modules/@fontsource/iosevka-aile/files', file))
+  readFileSync(join(process.cwd(), 'node_modules/@fontsource/inter/files', file))
 
 const fonts = ([300, 400, 500] as const).map((weight) => ({
-  name: 'Iosevka Aile',
-  data: fontsource(`iosevka-aile-latin-${weight}-normal.woff`),
+  name: 'Inter',
+  data: fontsource(`inter-latin-${weight}-normal.woff`),
   weight,
   style: 'normal' as const,
 }))
@@ -43,13 +43,12 @@ const h = (type: string, props: Record<string, unknown>, ...children: unknown[])
   return { type, props: { ...props, children: kids.length === 1 ? kids[0] : kids } }
 }
 
-/** The logo, drawn as on the site: ch{✱} with the star as three lines. */
+/** The logo, drawn as on the site: {✱} with the star as three lines. */
 const logo = () =>
   h(
     'div',
-    { style: { display: 'flex', alignItems: 'center', fontSize: 34, fontWeight: 500 } },
-    'ch',
-    h('span', { style: { fontWeight: 300, color: MUTED } }, '{'),
+    { style: { display: 'flex', alignItems: 'center', fontSize: 34, fontWeight: 300, color: MUTED } },
+    h('span', {}, '{'),
     h(
       'svg',
       { width: 24, height: 24, viewBox: '-10 -10 20 20', style: { margin: '0 4px' } },
@@ -57,7 +56,7 @@ const logo = () =>
         h('line', { x1: 0, y1: -9, x2: 0, y2: 9, stroke: FG, 'stroke-width': 3.4, transform: `rotate(${deg})` }),
       ),
     ),
-    h('span', { style: { fontWeight: 300, color: MUTED } }, '}'),
+    h('span', {}, '}'),
   )
 
 /** A few squares in the empty bottom right, placed from the title so each card differs. */
@@ -103,7 +102,7 @@ export async function ogImage({ title, backdrop, meta = [] }: Card): Promise<Uin
         padding: PAD,
         background: BG,
         color: FG,
-        fontFamily: 'Iosevka Aile',
+        fontFamily: 'Inter',
       },
     },
     h(

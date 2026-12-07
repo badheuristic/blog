@@ -9,7 +9,7 @@ import Particles from '../components/Particles.astro'
 import { config } from '../config'
 import { href } from '../lib/url'
 // Running text is Light, so that face is fetched before the CSS asks for it.
-import textFont from '../assets/fonts/iosevka-aile-300.woff2?url'
+import textFont from '../assets/fonts/inter-300.woff2?url'
 
 interface Props {
   title?: string
@@ -32,7 +32,7 @@ const {
   image = href('/og/posts.png'),
   reading = false,
 } = Astro.props
-const pageTitle = title ? `${title} · ch{✱}` : `${config.title} · ch{✱}`
+const pageTitle = title ? `${title} · {✱}` : `${config.title} · {✱}`
 const canonical = new URL(Astro.url.pathname, Astro.site)
 ---
 

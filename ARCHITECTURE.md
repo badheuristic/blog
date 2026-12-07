@@ -195,6 +195,6 @@ Each step leaves a working blog.
    - Accessibility: a skip link, a hidden `h1` on the lists, and grays that meet WCAG
      AA (the muted gray went from `#7a7a7a` to `#6e6e6e` here and on the main site;
      the code shades pass on the code fill).
-   - Performance: the code font is subset like the text fonts (about 90KB a style instead
-     of 1MB), and the Light text face is preloaded.
+   - Performance: the code font is subset like the text fonts (about 35KB a style instead
+     of 70KB), and the Light text face is preloaded.
    - The real URLs, the GitHub Pages workflow, and the main site's `Blog` link.

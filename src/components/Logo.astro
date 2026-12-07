@@ -4,8 +4,8 @@ import { href } from '../lib/url'
 ---
 
 <a href={href('/')} class="logo" aria-label="Blog home">
-  ch<span class="brace">{'{'}</span>
-  <!-- Drawn instead of typed: Iosevka Aile renders ✱ as a dot. -->
+  <span class="brace">{'{'}</span>
+  <!-- Drawn instead of typed, so the star is the same in any font. -->
   <svg class="star" viewBox="-10 -10 20 20" aria-hidden="true">
     <g stroke="currentColor" stroke-width="3.4">
       <line x1="0" y1="-9" x2="0" y2="9"></line>
@@ -21,7 +21,6 @@ import { href } from '../lib/url'
     display: inline-flex;
     align-items: baseline;
     font-size: var(--text-base);
-    font-weight: var(--weight-medium);
   }
 
   .brace {

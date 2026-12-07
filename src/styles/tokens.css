@@ -35,8 +35,8 @@
   --diagram-on-process: #000000;
 
   /* Type */
-  --font: 'Iosevka Aile', system-ui, -apple-system, 'Segoe UI', sans-serif;
-  --font-code: 'Iosevka', ui-monospace, 'SFMono-Regular', Menlo, Consolas, monospace;
+  --font: 'Inter', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --font-code: 'JetBrains Mono', ui-monospace, 'SFMono-Regular', Menlo, Consolas, monospace;
   --weight-light: 300;
   --weight-regular: 400;
   --weight-medium: 500;
