@@ -15,7 +15,6 @@ const BG = '#ffffff'
 const FG = '#000000'
 const MUTED = '#6e6e6e'
 const FAINT = '#dcdcdc'
-const TITLE_FAINT = '#ededed'
 const PARTICLE = 'rgba(0, 0, 0, 0.13)'
 const PAD = 72
 
@@ -80,13 +79,11 @@ function particles(seed: string) {
 
 interface Card {
   title: string
-  /** The faint word at the bottom left: `blog` or `diary`. */
-  backdrop: string
   /** Muted bits under the title, separated by squares. */
   meta?: string[]
 }
 
-export async function ogImage({ title, backdrop, meta = [] }: Card): Promise<Uint8Array> {
+export async function ogImage({ title, meta = [] }: Card): Promise<Uint8Array> {
   await setup()
   const size = title.length > 60 ? 60 : title.length > 36 ? 68 : 80
 
@@ -105,22 +102,6 @@ export async function ogImage({ title, backdrop, meta = [] }: Card): Promise<Uin
         fontFamily: 'Inter',
       },
     },
-    h(
-      'div',
-      {
-        style: {
-          position: 'absolute',
-          left: PAD - 8,
-          bottom: 150,
-          fontSize: 240,
-          fontWeight: 300,
-          lineHeight: 0.85,
-          letterSpacing: -10,
-          color: TITLE_FAINT,
-        },
-      },
-      backdrop,
-    ),
     ...particles(title),
     logo(),
     h(

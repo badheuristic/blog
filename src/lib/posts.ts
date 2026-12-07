@@ -4,19 +4,17 @@ import { href } from './url'
 export type Section = 'posts' | 'diary'
 export type Entry = CollectionEntry<Section>
 
-/** What each section is called, where it lives, and the word behind its pages. */
-export const sections: Record<Section, { label: string; path: string; intro: string; backdrop: string }> = {
+/** What each section is called, and where it lives. */
+export const sections: Record<Section, { label: string; path: string; intro: string }> = {
   posts: {
     label: 'posts',
     path: href('/'),
     intro: 'Notes on things I build and how.',
-    backdrop: 'blog',
   },
   diary: {
     label: 'diary',
     path: href('/diary/'),
     intro: 'Looser notes from along the way.',
-    backdrop: 'diary',
   },
 }
 

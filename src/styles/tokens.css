@@ -7,7 +7,6 @@
   --fg: #000000;
   --fg-muted: #6e6e6e;
   --fg-faint: #dcdcdc;
-  --title-faint: #ededed;
   --surface: #d9d9d9;
   --surface-alt: #1c1c1c;
   --on-surface: #000000;
@@ -63,10 +62,6 @@
   --read: 46rem;
   --read-wide: 56rem;
 
-  /* Reserved zone for the fixed backdrop title (bottom left). */
-  --zone-title-w: 34vw;
-  --zone-title-h: clamp(8rem, 22vh, 14rem);
-
   /* Motion */
   --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
   --dur-fast: 150ms;
@@ -74,7 +69,6 @@
 
   /* Layers */
   --z-particles: 0;
-  --z-backdrop: 1;
   --z-content: 2;
   --z-chrome: 4;
   --z-cursor: 10;
@@ -87,7 +81,6 @@
   --fg: #ffffff;
   --fg-muted: #bdbdbd;
   --fg-faint: #3a3a3a;
-  --title-faint: #2d2d2d;
   --surface: #dcdcdc;
   --surface-alt: #303030;
   --surface-alt-hover: rgb(255 255 255 / 0.1);
@@ -112,13 +105,5 @@
   :root {
     --col-start: var(--gutter);
     --col-end: calc(100vw - var(--gutter));
-    --zone-title-w: 70vw;
-    --zone-title-h: 15vh;
-  }
-}
-
-@media (max-height: 500px) {
-  :root {
-    --zone-title-h: 0px;
   }
 }

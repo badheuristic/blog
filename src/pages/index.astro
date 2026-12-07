@@ -1,9 +1,8 @@
 ---
 import EntryList from '../components/EntryList.astro'
 import Base from '../layouts/Base.astro'
-import { sections } from '../lib/posts'
 ---
 
-<Base backdrop={sections.posts.backdrop}>
+<Base>
   <EntryList section="posts" />
 </Base>

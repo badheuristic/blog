@@ -66,8 +66,7 @@ const headings = Astro.props.headings.filter((h) => (h.depth === 2 || h.depth ==
     /* The margin left of the widest thing in the text (a demo or diagram). */
     width: calc((100vw - var(--read-wide)) / 2 - var(--gutter) * 2);
     max-width: 18rem;
-    /* Stays clear of the backdrop word at the bottom left. */
-    max-height: calc(100svh - var(--gutter) * 3 - 4rem - var(--zone-title-h));
+    max-height: calc(100svh - var(--gutter) * 3 - 4rem);
     overflow-y: auto;
     scrollbar-width: none;
     font-size: var(--text-sm);

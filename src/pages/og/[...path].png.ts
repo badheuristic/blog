@@ -7,7 +7,7 @@ import { formatDate, getEntries, sections, type Entry, type Section } from '../.
 export const getStaticPaths = (async () => {
   const lists = (['posts', 'diary'] as const).map((section) => ({
     params: { path: section },
-    props: { title: sections[section].intro, backdrop: sections[section].backdrop, meta: [] as string[] },
+    props: { title: sections[section].intro, meta: [] as string[] },
   }))
   const entries = (await Promise.all((['posts', 'diary'] as const).map((s) => getEntries(s)))).flat()
   return [
@@ -16,7 +16,7 @@ export const getStaticPaths = (async () => {
       const section = sections[entry.collection as Section]
       return {
         params: { path: `${entry.collection}/${entry.id}` },
-        props: { title: entry.data.title, backdrop: section.backdrop, meta: [formatDate(entry.data.date), section.label] },
+        props: { title: entry.data.title, meta: [formatDate(entry.data.date), section.label] },
       }
     }),
   ]

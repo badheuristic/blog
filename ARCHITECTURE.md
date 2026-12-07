@@ -60,15 +60,12 @@ diagrams spread around it, 56rem).
 - **Header** (fixed): logo top left (links to the blog index), `Home` (the main site) and
   `light / dark` top right. It sits on a page-colored strip that fades out at the bottom,
   so text scrolls under it.
-- **Backdrop** (fixed, behind the content): the section's word (`blog` or `diary`), bottom left, at display size
-  in `--title-faint`, like the main site's section titles. Hidden on screens under 500px
-  tall.
 - **Content** on the lists and tag pages keeps to the main site's center-right column
   (`--col-start` to `--col-end`), held to `--measure`. Below 1024px wide or 500px tall
   the column goes full width, as on the main site.
 - **Entries** are the exception: a post or diary entry is centered on the page in a wider
   column (`--read`), because the site's column is too thin and too far right for long
-  reading. The backdrop word stays bottom left and the text may scroll over it.
+  reading.
   (`reading` on `layouts/Base.astro`)
 
 ## Sections
@@ -76,9 +73,9 @@ diagrams spread around it, 56rem).
 Two kinds of writing, kept apart:
 
 - **posts**: finished, considered pieces (technical write-ups and the like). Listed at
-  `/`, served at `/posts/<file name>/`, backdrop `blog`, feed `/rss.xml`.
+  `/`, served at `/posts/<file name>/`, feed `/rss.xml`.
 - **diary**: looser notes from along the way (what I did, what I'm thinking about).
-  Listed at `/diary/`, served at `/diary/<file name>/`, backdrop `diary`, feed
+  Listed at `/diary/`, served at `/diary/<file name>/`, feed
   `/diary/rss.xml`.
 
 Both share one schema, one list component and one entry layout; they differ in tone, not
@@ -100,7 +97,7 @@ in fields. Section names, paths and intros live in `src/lib/posts.ts`.
   under the logo, and the heading being read gets a small square and slides right; below
   that it's a plain list above the text.
 - **Tags**: `/tags/` lists every tag, most used first, with counts; `/tags/<tag>/` lists
-  the posts and diary entries that carry it (rows say which section). Backdrop `tags`.
+  the posts and diary entries that carry it (rows say which section).
   Tags only on drafts get no page in the build.
 - **Link previews**: `/og/posts.png`, `/og/diary.png` (lists and tag pages) and
   `/og/<section>/<file name>.png` per entry, 1200×630 PNGs in the light theme: logo,
@@ -170,7 +167,7 @@ have no rules (alternate rows on the code fill), footnotes are small and muted a
 
 Each step leaves a working blog.
 
-1. ✅ **Scaffold.** Astro project, shared tokens, fonts and base styles, header, backdrop,
+1. ✅ **Scaffold.** Astro project, shared tokens, fonts and base styles, header,
    index, post page, post typography, grayscale code, theme switch with the dissolve,
    RSS, sitemap. One placeholder post and the spreadsheet post as a draft.
    Then split into posts and diary; the spreadsheet post is a diary entry.
